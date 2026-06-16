@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 234 7% 73%;
+    --background-primary: #B8B9C2;
+    --background-dark: #2B2B32;
+    --foreground: 240 20% 9%;
+    --foreground-light: #E6E7EB;
+    --card: 0 0% 100%;
+    --card-foreground: 240 20% 9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 20% 9%;
+    --primary: 240 8% 18%;
+    --primary-foreground: 240 10% 95%;
+    --secondary: 234 7% 78%;
+    --secondary-foreground: 240 20% 9%;
+    --muted: 234 7% 80%;
+    --muted-foreground: 240 10% 38%;
+    --accent: 240 8% 18%;
+    --accent-foreground: 240 10% 95%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 10% 85%;
+    --input: 240 10% 85%;
+    --ring: 240 8% 18%;
+    --radius: 0.125rem;
+  }
+
+  .dark {
+    --background: 240 8% 18%;
+    --background-primary: #2B2B32;
+    --background-dark: #1a1a20;
+    --foreground: 240 10% 95%;
+    --foreground-light: #E6E7EB;
+    --card: 240 8% 22%;
+    --card-foreground: 240 10% 95%;
+    --popover: 240 8% 22%;
+    --popover-foreground: 240 10% 95%;
+    --primary: 234 7% 73%;
+    --primary-foreground: 240 20% 9%;
+    --secondary: 240 8% 25%;
+    --secondary-foreground: 240 10% 95%;
+    --muted: 240 8% 25%;
+    --muted-foreground: 240 10% 65%;
+    --accent: 234 7% 73%;
+    --accent-foreground: 240 20% 9%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 8% 28%;
+    --input: 240 8% 28%;
+    --ring: 234 7% 73%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: var(--background-primary);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+
+  code, .mono {
+    font-family: 'IBM Plex Mono', monospace;
+  }
+}
+
+@layer components {
+  .grain-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.04;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+
+  .vignette-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9998;
+    background: radial-gradient(ellipse at center, transparent 0%, transparent 60%, rgba(0,0,0,0.15) 100%);
+  }
+
+  .cool-tint::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(60, 70, 100, 0.12);
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+
+  .text-editorial {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .text-caption {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .section-pinned {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+  }
+}
